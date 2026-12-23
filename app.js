@@ -333,7 +333,7 @@ function shareSection(a, links, refresh) {
     catch (e) { toast(errMsg(e)); } finally { vBtn.disabled = false; }
   };
   wrap.append(h('h3', { style: 'margin-top:14px' }, a.type === 'gift' ? '선물 링크' : '감상 링크'),
-    h('p', { class: 'muted' }, a.type === 'gift' ? '"선물 전용 링크"예요. 링크를 아는 사람은 열 수 있어서, 코드를 걸면 더 안전해요. 열람 기록은 횟수만 보여 드려요.' : '링크를 받은 사람은 로그인 없이 앨범을 보고 하트와 한 줄 답장을 남길 수 있어요.'), a.type === 'gift' ? code : null, vBtn, vOut);
+    h('p', { class: 'muted' }, a.type === 'gift' ? '"선물 전용 링크"예요. 링크를 아는 사람은 열 수 있어서, 코드를 걸면 더 안전해요. 열람 기록은 횟수만 보여 드려요.' : '링크를 받은 사람은 로그인 없이 앨범을 보고 하트와 한 줄 답장을 남길 수 있어요.'), ...(a.type === 'gift' ? [code] : []), vBtn, vOut);
   // existing links
   const active = links.filter(l => !l.revoked_at);
   if (active.length) {
@@ -367,7 +367,7 @@ async function viewAddPage(id) {
   const note = h('input', { type: 'text', maxLength: 120, placeholder: '한 줄 메모 (선택, 손글씨로 보여요)' });
   const author = h('input', { type: 'text', maxLength: 30, placeholder: '누구의 목소리인가요? (선택, 예: 엄마)' });
   const date = h('input', { type: 'date', value: new Date().toISOString().slice(0, 10) });
-  const prev = h('img', { class: 'hidden', style: 'width:100%;border-radius:12px;margin-top:8px', alt: '' });
+  const prev = h('img', { class: 'hidden', style: 'width:100%;max-height:280px;object-fit:contain;border-radius:12px;margin-top:8px;background:#f3ece0', alt: '' });
   const pf = h('input', { type: 'file', accept: 'image/*', class: 'hidden' });
   pf.onchange = async () => { const f = pf.files[0]; pf.value = ''; if (!f) return; try { photoBlob = await compressPhoto(f); prev.src = URL.createObjectURL(photoBlob); prev.classList.remove('hidden'); pbtn.textContent = '사진 바꾸기'; } catch (e) { toast(e.message); } };
   const pbtn = h('button', { class: 'btn small', type: 'button', onclick: () => pf.click() }, '사진 고르기 (선택)');
